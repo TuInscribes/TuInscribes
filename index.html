@@ -7,7 +7,7 @@
 /* barra de botones de escritorio fija */
 @media(min-width:801px){
 .head{position:sticky;top:0;z-index:35;background:var(--bg);margin:-20px -16px 18px;padding:14px 16px 12px;box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
-.head::after{content:"";position:absolute;left:-100vmax;right:-100vmax;bottom:0;height:1px;background:var(--line)}
+.head{border-bottom:1px solid var(--line)}
 html .side,html .vres{top:var(--hh,88px)}html .side{max-height:calc(100vh - var(--hh,88px) - 12px)}
 html .head .credit{display:none}html .foot .credit{display:block;margin:6px 0 0;align-self:flex-end;text-align:right}
 .head{gap:8px;align-items:flex-start}.head .tabs{gap:8px}.head .tab{padding:9px 11px;font-size:13.5px}.head #themeBtn{padding:9px 11px;font-size:13.5px}
@@ -232,7 +232,7 @@ body .wrap:has(.savebar:not([hidden])){padding-bottom:96px}
 .foot{margin-top:auto;padding-top:24px;display:flex;flex-direction:column;align-items:flex-end;text-align:right}
 .foot .ver{font-size:.8rem;font-weight:600;color:var(--muted)}
 .foot .credit{display:none}
-@media(max-width:800px){html .side,html .vres{top:var(--hh,88px)}html .side{max-height:calc(100vh - var(--hh,88px) - 12px)}
+@media(max-width:800px){html .side,html .vres{top:auto}html .side{max-height:none;overflow:visible;position:static}
 html .head .credit{display:none}html .foot .credit{display:block;margin:6px 0 0;align-self:flex-end;text-align:right}}
 .dlr{display:flex;justify-content:space-between;align-items:center;gap:8px}.dlr .ghost{padding:3px 10px;font-size:.78rem}
 #themeBtn{padding:9px 14px;border-radius:12px;font-weight:600;background:var(--surface)}
@@ -868,7 +868,7 @@ $("vMalla").addEventListener("click",function(e){
   if(t.id==="mreset"){if(!t.dataset.armed){t.dataset.armed="1";t.textContent="Confirmar reinicio";return;}ok={};saveOk();drawMalla();toast("Malla reiniciada");}
 });
 function cFiles(){var f=$("cFiles").files,r=[];for(var i=0;i<f.length;i++)r.push(f[i].name);return r;}
-function conText(){var n=$("cNom").value.trim(),c=$("cMail").value.trim(),fl=cFiles();return{sub:"[TuInscribes 2027] "+$("cTipo").value,body:$("cMsg").value.trim()+(fl.length?"\n\nArchivos para adjuntar: "+fl.join(", "):"")+"\n\n— "+(n||"Anónimo")+(c?" ("+c+")":"")};}
+function conText(){var n=$("cNom").value.trim(),c=$("cMail").value.trim(),fl=cFiles();return{sub:"[TuInscribes] "+$("cTipo").value,body:$("cMsg").value.trim()+(fl.length?"\n\nArchivos para adjuntar: "+fl.join(", "):"")+"\n\n— "+(n||"Anónimo")+(c?" ("+c+")":"")};}
 $("cFiles").addEventListener("change",function(){var l=cFiles();$("cFl").textContent=l.length?"Seleccionados: "+l.join(", "):"";});
 $("cSend").onclick=function(){var h=$("cHint");if(!$("cMsg").value.trim()){h.textContent="Escribe un mensaje antes de enviar.";$("cMsg").focus();return;}
 var t=conText();
@@ -1024,7 +1024,7 @@ function exCalc(){
     if(w!=null&&n!=null)sp+=w*n;
   });
   var base=Math.abs(sw-100)<0.05?100:Math.abs(sw-70)<0.05?70:null;
-  $("exSum").textContent="Suma de ponderaciones: "+Math.ceil(sw-1e-9)+" %";
+  $("exSum").textContent="Suma de ponderaciones: "+String(Math.round(sw*10)/10).replace(".",",")+" %";
   $("exBig2").textContent="—";$("exDet2").textContent="";$("exMsg2").textContent="Completa las ponderaciones y notas para ver cuánto necesitas en el examen.";$("exBigB").textContent="—";$("exDetB").textContent="";$("exMsgB").textContent="Completa las ponderaciones y notas para ver cuánto necesitas en el examen.";
   if(miss)return;
   if(base==null){$("exMsg2").textContent="Las ponderaciones deben sumar 100 % (o 70 % si ya están calculadas sobre la nota final).";return;}
